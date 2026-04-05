@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Mateo Mucnjak | Event Photography</title>
+    <meta name="description" content="Professional event photography coverage by Mateo Mucnjak. Weddings, corporate events, and special occasions.">
+    <meta property="og:title" content="Events - Mateo Mucnjak">
+    <meta property="og:description" content="Professional event photography coverage">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold serif text-gradient">Mateo Mucnjak</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-purple-600">Home</a>
+                    <a href="work.html" class="nav-link text-gray-700 hover:text-purple-600">Work</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-purple-600">About</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-purple-600">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-6 py-4 space-y-3">
+                <a href="index.html" class="block text-gray-700 hover:text-purple-600">Home</a>
+                <a href="work.html" class="block text-gray-700 hover:text-purple-600">Work</a>
+                <a href="about.html" class="block text-gray-700 hover:text-purple-600">About</a>
+                <a href="contact.html" class="block text-gray-700 hover:text-purple-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 hero-gradient text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold serif mb-6 fade-in">Events</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light fade-in">Professional Event Photography</p>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90 fade-in">
+                Capturing the magic of special moments with artistic vision and technical excellence
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1469371670267-49b541b0e537?w=600&h=800&fit=crop" alt="Event Photography" class="rounded-lg shadow-xl w-full">
+                    </div>
+                    <div>
+                        <h2 class="text-4xl font-bold serif mb-6">Event Coverage</h2>
+                        <p class="text-gray-600 mb-4">
+                            Specializing in comprehensive event photography that captures the essence and emotion of your special occasions. From intimate gatherings to grand celebrations, every moment is documented with artistic precision.
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            My approach combines documentary-style storytelling with creative composition, ensuring that your event memories are preserved in stunning detail while maintaining the natural flow and atmosphere of the occasion.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-ring text-purple-600"></i>
+                                <span class="text-gray-700">Weddings & Engagements</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-briefcase text-purple-600"></i>
+                                <span class="text-gray-700">Corporate Events</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-birthday-cake text-purple-600"></i>
+                                <span class="text-gray-700">Birthday Celebrations</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-graduation-cap text-purple-600"></i>
+                                <span class="text-gray-700">Graduations & Milestones</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Types -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Event Types</h2>
+                <p class="text-xl text-gray-600">Professional coverage for every occasion</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-lg hover-scale">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Weddings</h3>
+                    <p class="text-gray-600">Complete wedding coverage from preparation to reception, capturing every precious moment of your special day.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-lg hover-scale">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-building text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Corporate Events</h3>
+                    <p class="text-gray-600">Professional coverage for conferences, product launches, and corporate gatherings with polished results.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-lg hover-scale">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-music text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Concerts & Festivals</h3>
+                    <p class="text-gray-600">Dynamic photography capturing the energy and excitement of live performances and festivals.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-lg hover-scale">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Private Parties</h3>
+                    <p class="text-gray-600">Intimate coverage of birthday parties, anniversaries, and family gatherings with natural candid moments.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-lg hover-scale">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-trophy text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Sports Events</h3>
+                    <p class="text-gray-600">Action-packed photography capturing the intensity and emotion of sporting events and competitions.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-lg hover-scale">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-camera-retro text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Art Exhibitions</h3>
+                    <p class="text-gray-600">Documenting gallery openings, art shows, and cultural events with artistic sensitivity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Gallery -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Event Gallery</h2>
+                <p class="text-xl text-gray-600">Recent event photography highlights</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df7f?w=400&h=500&fit=crop" alt="Ultra Europe 2025" class="w-full h-80 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2">Ultra Europe 2025</h3>
+                        <p class="text-gray-600">Major music festival coverage</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=500&fit=crop" alt="Black Coffee" class="w-full h-80 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2">Black Coffee</h3>
+                        <p class="text-gray-600">International DJ performance</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=500&fit=crop" alt="Lollipop Sean Paul" class="w-full h-80 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2">Lollipop Sean Paul</h3>
+                        <p class="text-gray-600">Concert photography</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=500&fit=crop" alt="Hideout" class="w-full h-80 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2">Hideout</h3>
+                        <p class="text-gray-600">Gorgon City, Sam Divine</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=500&fit=crop" alt="TASTE" class="w-full h-80 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2">TASTE</h3>
+                        <p class="text-gray-600">Club event photography</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale">
+                    <img src="https://images.unsplash.com/photo-1540039155743-5bb9b4d1db94?w=400&h=500&fit=crop" alt="Lollipop Halloween" class="w-full h-80 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2">Lollipop Halloween</h3>
+                        <p class="text-gray-600">Special themed event</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- More Events -->
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-4">More events covered:</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="text-sm text-gray-500">Lollipop Jarun</span>
+                    <span class="text-sm text-gray-500">Matroda & San Pacho</span>
+                    <span class="text-sm text-gray-500">Taking The Trash Out</span>
+                    <span class="text-sm text-gray-500">Trinity Pyramids</span>
+                    <span class="text-sm text-gray-500">The Secret Club</span>
+                    <span class="text-sm text-gray-500">KPP</span>
+                    <span class="text-sm text-gray-500">Central The Club</span>
+                    <span class="text-sm text-gray-500">San Pacho Budapest</span>
+                    <span class="text-sm text-gray-500">Balcan Blaze</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold serif mb-12 text-center">My Process</h2>
+                
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purple-600 font-bold text-xl">1</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Consultation</h3>
+                        <p class="text-gray-600 text-sm">Understanding your vision and event requirements</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purple-600 font-bold text-xl">2</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Planning</h3>
+                        <p class="text-gray-600 text-sm">Detailed timeline and shot list preparation</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purple-600 font-bold text-xl">3</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Coverage</h3>
+                        <p class="text-gray-600 text-sm">Professional photography during your event</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purple-600 font-bold text-xl">4</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Delivery</h3>
+                        <p class="text-gray-600 text-sm">Edited photos delivered within agreed timeframe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Work -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold serif mb-6">Explore More Work</h2>
+            <p class="text-gray-600 mb-8">Discover other projects and collections</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="work.html" class="bg-purple-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-purple-700 transition duration-300">
+                    Back to Work
+                </a>
+                <a href="ultra.html" class="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-full font-semibold hover:bg-purple-600 hover:text-white transition duration-300">
+                    View Ultra
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold serif mb-2">Mateo Mucnjak</h3>
+                    <p class="text-gray-400">Fashion • Portraits • Events</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">© 2024 Mateo Mucnjak. All rights reserved.</p>
+                    <p class="text-gray-400 text-sm mt-2">Photography with passion and creativity</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mateo Mučnjak</title>
+    <meta name="description" content="Contact Mateo Mučnjak for futuristic photography collaborations and projects">
+    <meta property="og:title" content="Contact - Mateo Mučnjak">
+    <meta property="og:description" content="Futuristic photography collaborations and projects">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@200;300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .grotesk {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+        
+        /* Video background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .video-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.95) 100%);
+            z-index: 1;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) contrast(1.2);
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Neon glow */
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.8),
+                         0 0 20px rgba(102, 126, 234, 0.6),
+                         0 0 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5),
+                        inset 0 0 20px rgba(102, 126, 234, 0.1);
+        }
+        
+        /* Form styles */
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            outline: none;
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Buttons */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+        
+        /* Contact cards */
+        .contact-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Success message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="text-gray-400 text-sm">Initializing connection...</p>
+        </div>
+    </div>
+
+    <!-- Video Background -->
+    <div class="video-background">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1920&h=1080&fit=crop" alt="Background" class="video-placeholder">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass-dark z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold grotesk neon-glow">Mateo Mučnjak</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="portfolio.html" class="nav-link text-gray-300 hover:text-white">Portfolio</a>
+                    <a href="about.html" class="nav-link text-gray-300 hover:text-white">About</a>
+                    <a href="contact.html" class="nav-link text-gray-300 hover:text-white">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark border-t border-gray-800">
+            <div class="container mx-auto px-6 py-4 space-y-3">
+                <a href="index.html" class="block text-gray-300 hover:text-white">Home</a>
+                <a href="portfolio.html" class="block text-gray-300 hover:text-white">Portfolio</a>
+                <a href="about.html" class="block text-gray-300 hover:text-white">About</a>
+                <a href="contact.html" class="block text-gray-300 hover:text-white">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in-up">
+                <h1 class="text-5xl md:text-7xl font-bold grotesk mb-6 neon-glow">Contact</h1>
+                <p class="text-xl text-gray-300 mb-8">Let's Create Something Extraordinary</p>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                    Ready to collaborate on your next project? Reach out and let's discuss how we can bring your creative vision to life.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Form -->
+                <div class="slide-in-left">
+                    <div class="glass-dark p-8 rounded-lg neon-border">
+                        <h2 class="text-3xl font-bold grotesk mb-6 neon-glow">Send Message</h2>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-300 mb-2 text-sm">Name</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="form-input w-full px-4 py-3 rounded-lg text-white"
+                                       placeholder="Enter your name">
+                                <span class="text-red-400 text-sm hidden" id="name-error">Please enter your name</span>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-300 mb-2 text-sm">Email</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="form-input w-full px-4 py-3 rounded-lg text-white"
+                                       placeholder="your@email.com">
+                                <span class="text-red-400 text-sm hidden" id="email-error">Please enter a valid email</span>
+                            </div>
+                            
+                            <div>
+                                <label for="project-type" class="block text-gray-300 mb-2 text-sm">Project Type</label>
+                                <select id="project-type" name="project-type" 
+                                        class="form-input w-full px-4 py-3 rounded-lg text-white">
+                                    <option value="">Select project type</option>
+                                    <option value="fashion">Fashion Photography</option>
+                                    <option value="events">Event Coverage</option>
+                                    <option value="portraits">Portrait Session</option>
+                                    <option value="commercial">Commercial Project</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-300 mb-2 text-sm">Message</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          class="form-input w-full px-4 py-3 rounded-lg text-white resize-none"
+                                          placeholder="Tell me about your project..."></textarea>
+                                <span class="text-red-400 text-sm hidden" id="message-error">Please enter a message</span>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="btn-glow w-full glass px-8 py-4 rounded-lg text-white font-semibold hover:scale-105 transition-all duration-300 neon-border">
+                                <span class="relative z-10">Send Message</span>
+                            </button>
+                        </form>
+                        
+                        <!-- Success Message -->
+                        <div class="success-message p-4 rounded-lg mt-6" id="success-message">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                                <div>
+                                    <p class="text-green-400 font-semibold">Message Sent Successfully!</p>
+                                    <p class="text-gray-300 text-sm">I'll get back to you within 24 hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="slide-in-right">
+                    <div class="space-y-6">
+                        <div class="contact-card glass-dark p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 glass rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold grotesk mb-2">Email</h3>
+                                    <p class="text-gray-300">mateo@mateomucnjak.com</p>
+                                    <p class="text-gray-400 text-sm mt-1">For project inquiries and collaborations</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card glass-dark p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 glass rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold grotesk mb-2">Phone</h3>
+                                    <p class="text-gray-300">+385 91 123 4567</p>
+                                    <p class="text-gray-400 text-sm mt-1">Available for urgent inquiries</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card glass-dark p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 glass rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold grotesk mb-2">Location</h3>
+                                    <p class="text-gray-300">Zagreb, Croatia</p>
+                                    <p class="text-gray-400 text-sm mt-1">Available for worldwide projects</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card glass-dark p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 glass rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold grotesk mb-2">Response Time</h3>
+                                    <p class="text-gray-300">Within 24 hours</p>
+                                    <p class="text-gray-400 text-sm mt-1">Monday - Friday, 9AM - 6PM CET</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="mt-12 text-center">
+                        <h3 class="text-xl font-bold grotesk mb-6">Connect</h3>
+                        <div class="flex justify-center space-x-6">
+                            <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:scale-110 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:scale-110 transition-all duration-300">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-dark border-t border-gray-800 py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400 text-sm">© 2024 Mateo Mučnjak. All rights reserved.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <img src="" alt="" id="lightbox-img">
+        <button class="absolute top-4 right-4 text-white text-2xl" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-opacity-90');
+            } else {
+                navbar.classList.remove('bg-opacity-90');
+            }
+        });
+
+        // Form validation and submission
+        const contactForm = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+        
+        // Real-time validation
+        document.getElementById('name').addEventListener('input', function() {
+            const error = document.getElementById('name-error');
+            if (this.value.trim() === '') {
+                error.classList.remove('hidden');
+            } else {
+                error.classList.add('hidden');
+            }
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            const error = document.getElementById('email-error');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value)) {
+                error.classList.remove('hidden');
+            } else {
+                error.classList.add('hidden');
+            }
+        });
+        
+        document.getElementById('message').addEventListener('input', function() {
+            const error = document.getElementById('message-error');
+            if (this.value.trim() === '') {
+                error.classList.remove('hidden');
+            } else {
+                error.classList.add('hidden');
+            }
+        });
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            let isValid = true;
+            
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            // Reset error messages
+            document.querySelectorAll('.text-red-400').forEach(error => {
+                error.classList.add('hidden');
+            });
+            
+            // Validate name
+            if (name.value.trim() === '') {
+                document.getElementById('name-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('email-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate message
+            if (message.value.trim() === '') {
+                document.getElementById('message-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Simulate form submission
+                const formData = new FormData(contactForm);
+                console.log('Form submitted:', Object.fromEntries(formData));
+                
+                // Show success message
+                successMessage.classList.add('show');
+                contactForm.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        // Lightbox
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+
+        // Close lightbox on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
